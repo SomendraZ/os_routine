@@ -1,0 +1,244 @@
+{
+  "regular": {
+    "name": "Regular Day",
+    "activities": [
+      {
+        "id": "sleep",
+        "name": "Sleep",
+        "start_time": "04:00",
+        "end_time": "10:00",
+        "category": "sleep"
+      },
+      {
+        "id": "full_stack",
+        "name": "Full Stack Study",
+        "start_time": "10:00",
+        "end_time": "12:00",
+        "category": "study"
+      },
+      {
+        "id": "break_1",
+        "name": "Break",
+        "start_time": "12:00",
+        "end_time": "12:30",
+        "category": "break"
+      },
+      {
+        "id": "project",
+        "name": "Full Stack Project",
+        "start_time": "12:30",
+        "end_time": "13:30",
+        "category": "study"
+      },
+      {
+        "id": "dsa",
+        "name": "DSA",
+        "start_time": "13:30",
+        "end_time": "14:30",
+        "category": "study"
+      },
+      {
+        "id": "break_2",
+        "name": "Break",
+        "start_time": "14:30",
+        "end_time": "15:00",
+        "category": "break"
+      },
+      {
+        "id": "gate",
+        "name": "GATE CS",
+        "start_time": "15:00",
+        "end_time": "17:00",
+        "category": "study"
+      },
+      {
+        "id": "travel_out",
+        "name": "Travel to UpGrad",
+        "start_time": "17:00",
+        "end_time": "17:30",
+        "category": "travel"
+      },
+      {
+        "id": "upgrad",
+        "name": "UpGrad Classes",
+        "start_time": "17:30",
+        "end_time": "20:30",
+        "category": "class"
+      },
+      {
+        "id": "travel_back",
+        "name": "Travel Back",
+        "start_time": "20:30",
+        "end_time": "21:00",
+        "category": "travel"
+      },
+      {
+        "id": "dinner",
+        "name": "Bathing & Dinner",
+        "start_time": "21:00",
+        "end_time": "22:00",
+        "category": "personal"
+      },
+      {
+        "id": "gaming",
+        "name": "Gaming",
+        "start_time": "22:00",
+        "end_time": "04:00",
+        "category": "gaming",
+        "crosses_midnight": true
+      }
+    ]
+  },
+  "day_off": {
+    "name": "Day Off",
+    "activities": [
+      {
+        "id": "sleep",
+        "name": "Sleep",
+        "start_time": "04:00",
+        "end_time": "10:00",
+        "category": "sleep"
+      },
+      {
+        "id": "full_stack",
+        "name": "Full Stack Study",
+        "start_time": "10:00",
+        "end_time": "12:00",
+        "category": "study"
+      },
+      {
+        "id": "break_1",
+        "name": "Break",
+        "start_time": "12:00",
+        "end_time": "12:30",
+        "category": "break"
+      },
+      {
+        "id": "project",
+        "name": "Full Stack Project",
+        "start_time": "12:30",
+        "end_time": "14:30",
+        "category": "study"
+      },
+      {
+        "id": "break_2",
+        "name": "Break",
+        "start_time": "14:30",
+        "end_time": "15:00",
+        "category": "break"
+      },
+      {
+        "id": "dsa",
+        "name": "DSA",
+        "start_time": "15:00",
+        "end_time": "16:00",
+        "category": "study"
+      },
+      {
+        "id": "break_3",
+        "name": "Break",
+        "start_time": "16:00",
+        "end_time": "16:30",
+        "category": "break"
+      },
+      {
+        "id": "gate",
+        "name": "GATE CS",
+        "start_time": "16:30",
+        "end_time": "18:30",
+        "category": "study"
+      },
+      {
+        "id": "break_4",
+        "name": "Break",
+        "start_time": "18:30",
+        "end_time": "19:00",
+        "category": "break"
+      },
+      {
+        "id": "free_time",
+        "name": "Free Time",
+        "start_time": "19:00",
+        "end_time": "21:00",
+        "category": "free_time"
+      },
+      {
+        "id": "dinner",
+        "name": "Bathing & Dinner",
+        "start_time": "21:00",
+        "end_time": "22:00",
+        "category": "personal"
+      },
+      {
+        "id": "gaming",
+        "name": "Gaming",
+        "start_time": "22:00",
+        "end_time": "04:00",
+        "category": "gaming",
+        "crosses_midnight": true
+      }
+    ]
+  },
+  "sunday": {
+    "name": "Sunday",
+    "activities": [
+      {
+        "id": "sleep",
+        "name": "Sleep",
+        "start_time": "04:00",
+        "end_time": "14:00",
+        "category": "sleep"
+      },
+      {
+        "id": "full_stack_revision",
+        "name": "Full Stack Revision",
+        "start_time": "14:00",
+        "end_time": "16:00",
+        "category": "revision"
+      },
+      {
+        "id": "break_1",
+        "name": "Break",
+        "start_time": "16:00",
+        "end_time": "16:30",
+        "category": "break"
+      },
+      {
+        "id": "dsa_revision",
+        "name": "DSA Revision",
+        "start_time": "16:30",
+        "end_time": "18:30",
+        "category": "revision"
+      },
+      {
+        "id": "break_2",
+        "name": "Break",
+        "start_time": "18:30",
+        "end_time": "19:00",
+        "category": "break"
+      },
+      {
+        "id": "gate_revision",
+        "name": "GATE CS Revision",
+        "start_time": "19:00",
+        "end_time": "21:00",
+        "category": "revision"
+      },
+      {
+        "id": "dinner",
+        "name": "Bathing & Dinner",
+        "start_time": "21:00",
+        "end_time": "22:00",
+        "category": "personal"
+      },
+      {
+        "id": "gaming",
+        "name": "Gaming",
+        "start_time": "22:00",
+        "end_time": "04:00",
+        "category": "gaming",
+        "crosses_midnight": true
+      }
+    ]
+  }
+}

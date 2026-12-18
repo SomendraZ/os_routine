@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RoutineOS study roadmap definition v2",
+  "description": "The RoutineOS importer also validates unique stable IDs across the tree, nesting and byte limits, and track-specific leaf practice metadata.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "tracks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "full_stack"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "full_stack_project"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "dsa"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "gate_cs"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "track": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "children"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "full_stack",
+            "full_stack_project",
+            "dsa",
+            "gate_cs"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "target_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "revision_start_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subject"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "const": "full_stack"
+            },
+            "name": {
+              "const": "Full Stack"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "full_stack_project"
+            },
+            "name": {
+              "const": "Full Stack Project"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "dsa"
+            },
+            "name": {
+              "const": "DSA"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "gate_cs"
+            },
+            "name": {
+              "const": "GATE CS"
+            }
+          }
+        }
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name",
+        "children"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "type": {
+          "const": "subject"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/chapter"
+              },
+              {
+                "$ref": "#/$defs/topic"
+              },
+              {
+                "$ref": "#/$defs/subtopic"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name",
+        "children"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "type": {
+          "const": "chapter"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/topic"
+              },
+              {
+                "$ref": "#/$defs/subtopic"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "type": {
+          "const": "topic"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/subtopic"
+              }
+            ]
+          }
+        },
+        "implementation_languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "python",
+              "cpp"
+            ]
+          }
+        },
+        "practical": {
+          "type": "boolean"
+        },
+        "problems": {
+          "type": "boolean"
+        },
+        "pyqs": {
+          "type": "boolean"
+        }
+      }
+    },
+    "subtopic": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "type": {
+          "const": "subtopic"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/subtopic"
+              }
+            ]
+          }
+        },
+        "implementation_languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "python",
+              "cpp"
+            ]
+          }
+        },
+        "practical": {
+          "type": "boolean"
+        },
+        "problems": {
+          "type": "boolean"
+        },
+        "pyqs": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<resources>
+    <color name="routine_icon_background">#047857</color>
+    <color name="routine_icon_foreground">#FAF9F5</color>
+    <color name="routine_launch_background">#F3F1EB</color>
+</resources>

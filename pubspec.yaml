@@ -1,0 +1,38 @@
+name: routine_os
+description: Personal routine planning and tracking for Android and Web.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.10.7
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.13.0
+  lucide_flutter: 1.47.0
+  provider: ^6.1.5
+  supabase_flutter: ^2.9.1
+  shared_preferences: ^2.5.3
+  timezone: ^0.10.1
+  intl: ^0.20.2
+  table_calendar: ^3.2.0
+  fl_chart: ^1.0.0
+  flutter_local_notifications: 19.5.0
+  share_plus: ^12.0.0
+  web: ^1.1.1
+  connectivity_plus: ^6.1.5
+  file_selector: ^1.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+  share_plus_platform_interface: ^6.1.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/templates/default_routines.json
+    - assets/fonts/OFL-Inter.txt
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
